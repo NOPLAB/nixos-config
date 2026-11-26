@@ -24,7 +24,9 @@
       amixer -c Generic_1 sset Master 0dB unmute
       amixer -c Generic_1 sset Speaker 0dB unmute
       amixer -c Generic_1 sset Headphone 0dB unmute
-      amixer -c Generic_1 sset PCM 0dB
+      if amixer -c Generic_1 sget PCM >/dev/null 2>&1; then
+        amixer -c Generic_1 sset PCM 0dB
+      fi
       amixer -c Generic_1 sset 'Bass Speaker' unmute
       amixer -c Generic_1 sset Capture 0dB cap
       amixer -c Generic_1 sset 'Internal Mic Boost' 30dB
