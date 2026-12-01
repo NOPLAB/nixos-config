@@ -28,6 +28,7 @@
     cargo
 
     probe-rs-tools
+    usbutils
 
   ];
 }
