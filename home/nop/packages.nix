@@ -48,14 +48,6 @@ in
         categories = [ "Office" ];
         terminal = false;
       };
-    }) officeApps) // {
-      linear = {
-        name = "Linear";
-        exec = "${lib.getExe pkgs.chromium} --app=https://linear.app/";
-        icon = "applications-office";
-        categories = [ "Office" ];
-        terminal = false;
-      };
-    }
+    }) officeApps)
   );
 }
