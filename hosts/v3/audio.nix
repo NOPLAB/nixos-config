@@ -29,7 +29,7 @@
       fi
       amixer -c Generic_1 sset 'Bass Speaker' unmute
       amixer -c Generic_1 sset Capture 0dB cap
-      amixer -c Generic_1 sset 'Internal Mic Boost' 30dB
+      amixer -c Generic_1 sset 'Internal Mic Boost' 20dB
     '';
   };
 
