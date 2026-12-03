@@ -6,7 +6,11 @@
     "monitor.alsa.rules" = [
       {
         matches = [{ "device.name" = "alsa_card.pci-0000_c4_00.6"; }];
-        actions.update-props."api.alsa.soft-mixer" = true;
+        actions.update-props = {
+          "api.alsa.soft-mixer" = true;
+          # Leave jack-triggered muting to the codec's Auto-Mute Mode.
+          "api.alsa.disable-mixer-path" = true;
+        };
       }
     ];
   };
