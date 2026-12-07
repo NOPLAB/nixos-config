@@ -18,12 +18,12 @@
 
 stdenv.mkDerivation rec {
   pname = "tern";
-  version = "0.9.40";
+  version = "0.9.43";
 
   # Downloads require a Stencil login; an unauthenticated fetch returns HTML.
   src = requireFile {
     name = "Tern-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-zIjwNJCykSHFYHc68FkYi3mAyR95hMDay9Jxivf86C8=";
+    hash = "sha256-EyGp+GJdxob/2H1Up3GS/t3/dB3o4RBk/XMmlnLKXjs=";
     message = ''
       Download Tern ${version} while signed in to Stencil, then run:
         nix-store --add-fixed sha256 ~/Downloads/Tern-${version}-linux-x86_64.tar.gz
