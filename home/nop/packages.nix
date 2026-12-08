@@ -21,6 +21,7 @@ in
     agents.claude-code
     agents.codex
     agents.antigravity-cli
+    agents.hermes-agent
     agents.omo-ai
   ] ++ lib.optionals osConfig.profiles.desktop.enable [
     pkgs.xeyes
