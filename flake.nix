@@ -14,8 +14,16 @@
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
+      system = "x86_64-linux";
+
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ overlay ];
+        config.allowUnfree = true;
+      };
+
       homeManager = [
         home-manager.nixosModules.home-manager
 
@@ -31,7 +39,7 @@
       overlay = import ./overlays inputs;
 
       mkHost = modules: nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = { inherit inputs; };
         modules = [ { nixpkgs.overlays = [ overlay ]; } ] ++ modules ++ homeManager;
       };
@@ -39,15 +47,10 @@
     {
       overlays.default = overlay;
 
-      packages.x86_64-linux =
-        let
-          pkgs = import nixpkgs {
-            system = "x86_64-linux";
-            overlays = [ overlay ];
-            config.allowUnfree = true;
-          };
-        in
-        { inherit (pkgs) tern solidcraft bottles-office; };
+      packages.${system} = { inherit (pkgs) tern solidcraft bottles-office; };
+
+      # nix fmt: format every .nix file with nixfmt.
+      formatter.${system} = pkgs.nixfmt-tree;
 
       devShells.x86_64-linux.ros2-humble =
         inputs.nix-ros-overlay.devShells.x86_64-linux.example-ros2-desktop-humble;
