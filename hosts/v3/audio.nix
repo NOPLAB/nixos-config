@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
+let
+  # ALSA card name of the V3's internal Realtek ALC245 codec.
+  card = "Generic_1";
+in
 {
   # 内蔵ALC245のハードウェア音量が効かない場合も、音声データ側で減衰させる。
   services.pipewire.wireplumber.extraConfig."51-v3-software-volume" = {
@@ -25,16 +29,16 @@
     serviceConfig.Type = "oneshot";
     path = [ pkgs.alsa-utils ];
     script = ''
-      amixer -c Generic_1 sset Master 0dB unmute
-      amixer -c Generic_1 sset Speaker 0dB unmute
-      amixer -c Generic_1 sset Headphone 0dB unmute
-      if amixer -c Generic_1 sget PCM >/dev/null 2>&1; then
-        amixer -c Generic_1 sset PCM 0dB
+      amixer -c ${card} sset Master 0dB unmute
+      amixer -c ${card} sset Speaker 0dB unmute
+      amixer -c ${card} sset Headphone 0dB unmute
+      if amixer -c ${card} sget PCM >/dev/null 2>&1; then
+        amixer -c ${card} sset PCM 0dB
       fi
-      amixer -c Generic_1 sset 'Bass Speaker' unmute
-      amixer -c Generic_1 sset 'Auto-Mute Mode' Enabled
-      amixer -c Generic_1 sset Capture 0dB cap
-      amixer -c Generic_1 sset 'Internal Mic Boost' 10dB
+      amixer -c ${card} sset 'Bass Speaker' unmute
+      amixer -c ${card} sset 'Auto-Mute Mode' Enabled
+      amixer -c ${card} sset Capture 0dB cap
+      amixer -c ${card} sset 'Internal Mic Boost' 10dB
     '';
   };
 
