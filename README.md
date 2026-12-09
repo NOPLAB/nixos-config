@@ -18,8 +18,9 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 
 - `hosts/v3/`: V3固有の設定、ハードウェア設定、ディスク構成、stateVersion
 - `hosts/wsl/`: NixOS-WSL用の設定（`nixosConfigurations.wsl`）
-- `modules/nixos/`: システム、ネットワーク、デスクトップ、開発環境などのNixOS設定
-- `home/nop/`: ユーザー情報、アプリ一覧、Fish・tmux・NeovimのHome Manager設定
+- `modules/nixos/`: システム、ネットワーク、開発環境などのNixOS設定
+- `modules/nixos/desktop/`: Plasma・音声・印刷・フォント・日本語入力などデスクトップ用のNixOS設定
+- `home/nop/`: ユーザー情報、CLIツール、Fish・tmux・NeovimのHome Manager設定（GUIアプリは `home/nop/desktop.nix`）
 - `dotfiles/`: Home Managerで配置する設定ファイル
 - `pkgs/`: 独自パッケージ定義（`overlays/` 経由で `pkgs.tern` などとして使用、`nix build .#tern` で単体ビルド）
 - `overlays/`: `pkgs/` の独自パッケージと、llm-agents側の新しいnixpkgs（`pkgs.newerPkgs`）を追加するoverlay
@@ -148,6 +149,7 @@ profiles.desktop.enable = true; # GUIなしのホストでは false
 この設定でPlasma・SDDM、音声・印刷、KWallet、Firefox・1Password、
 Home ManagerのGUIアプリ、日本語入力・フォントをまとめて切り替えます。
 CLIツール、Fish・tmux・Neovimの設定はどちらでも利用できます。
+NixOS側の設定は `modules/nixos/desktop/`、Home ManagerのGUIアプリは `home/nop/desktop.nix` にまとめています。
 Home Manager側はNixOSの `osConfig.profiles.desktop.enable` を参照します。
 
 ## WSL

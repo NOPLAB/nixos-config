@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./desktop.nix
     ./packages.nix
     ./shell.nix
     ./neovim.nix
