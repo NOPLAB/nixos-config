@@ -188,3 +188,36 @@ NetworkManagerは現在のデフォルト接続へ転送するため、Wi-Fiが�
 NAT用ケーブルは配下の機器または専用スイッチに接続します。
 DNS/DHCPの受信用ポートはこの有線インターフェースに限って開放しています。
 USB LANアダプター変更時は同ファイルの `interface` を更新してください。
+
+### Raspberry Piのオフライン時刻同期
+
+`Wired NAT 192.168.1.1` を使うと、Pi（`192.168.1.50`）は有線LANでPCに
+時刻を合わせられます。PCはオンライン時にNICTに同期し、オフライン時は
+自身の時計を配信します。オフラインでは2台の時刻はそろいますが、
+PCの時計がずれていれば正しいUTCにはなりません。
+
+PC側は `sudo nixos-rebuild switch --flake /etc/nixos#nixos` で反映します。
+再構築前にツールだけ使う場合は、Nix shellから起動できます（サービスは起動しません）。
+
+```bash
+nix shell --inputs-from /etc/nixos nixpkgs#chrony -c chronyc --version
+```
+
+PiのChronyには `server 192.168.1.1 iburst` を設定し、この有線構成で
+別の時刻源を選ばないようにします。PCの配信を確認するまでは、Piの既存の同期先を残してください。
+
+```bash
+# PCで同期状態を確認
+chronyc tracking
+
+# PiでPCからの応答と時刻差を確認（時計は変更しない）
+chronyd -Q -t 10 -f /dev/null 'server 192.168.1.1 iburst'
+
+# PiでPCが選ばれ、時刻補正の残りが10 ms以内になるまで確認
+chronyc -n sources
+chronyc waitsync 30 0.01
+```
+
+録画やナビゲーションを始める前に、Piの `sources` に `^* 192.168.1.1` が
+表示されることを確認してください。PCの上流を切っても同じ同期先が選ばれることが、
+オフライン運用の確認になります。
