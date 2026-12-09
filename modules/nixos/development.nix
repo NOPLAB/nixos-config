@@ -33,5 +33,7 @@
     probe-rs-tools
     usbutils
 
+    vim
+    wget
   ];
 }

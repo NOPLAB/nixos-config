@@ -18,7 +18,7 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 
 - `hosts/v3/`: V3固有の設定、ハードウェア設定、ディスク構成、stateVersion
 - `hosts/wsl/`: NixOS-WSL用の設定（`nixosConfigurations.wsl`）
-- `modules/nixos/`: システム、ネットワーク、開発環境などのNixOS設定
+- `modules/nixos/`: ネットワーク、ロケール、ユーザー、開発環境などのNixOS設定
 - `modules/nixos/desktop/`: Plasma・音声・印刷・フォント・日本語入力などデスクトップ用のNixOS設定
 - `home/nop/`: ユーザー情報、CLIツール、Fish・tmux・NeovimのHome Manager設定（GUIアプリは `home/nop/desktop.nix`）
 - `dotfiles/`: Home Managerで配置する設定ファイル
