@@ -9,6 +9,7 @@
     ../../modules/nixos
   ];
 
+  networking.hostName = "nixos";
   profiles.desktop.enable = true;
 
   fileSystems."/mnt/windows" = {

@@ -13,7 +13,7 @@
   profiles.desktop.enable = false;
 
   # WSL manages the network and resolv.conf itself.
-  networking.hostName = lib.mkForce "wsl";
+  networking.hostName = "wsl";
   networking.networkmanager.enable = lib.mkForce false;
 
   # Compatibility baseline for this installation; keep across release upgrades.
