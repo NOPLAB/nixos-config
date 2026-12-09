@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   i18n.inputMethod = lib.mkIf config.profiles.desktop.enable {

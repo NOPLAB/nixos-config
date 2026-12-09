@@ -14,7 +14,13 @@
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
     let
       system = "x86_64-linux";
 
@@ -38,11 +44,13 @@
 
       overlay = import ./overlays inputs;
 
-      mkHost = modules: nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [ { nixpkgs.overlays = [ overlay ]; } ] ++ modules ++ homeManager;
-      };
+      mkHost =
+        modules:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [ { nixpkgs.overlays = [ overlay ]; } ] ++ modules ++ homeManager;
+        };
     in
     {
       overlays.default = overlay;

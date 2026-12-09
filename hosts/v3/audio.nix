@@ -9,7 +9,7 @@ in
   services.pipewire.wireplumber.extraConfig."51-v3-software-volume" = {
     "monitor.alsa.rules" = [
       {
-        matches = [{ "device.name" = "alsa_card.pci-0000_c4_00.6"; }];
+        matches = [ { "device.name" = "alsa_card.pci-0000_c4_00.6"; } ];
         actions.update-props = {
           "api.alsa.soft-mixer" = true;
           # Leave jack-triggered muting to the codec's Auto-Mute Mode.
@@ -25,7 +25,10 @@ in
     description = "Initialize V3 playback and capture hardware mixer";
     wantedBy = [ "multi-user.target" ];
     wants = [ "sound.target" ];
-    after = [ "sound.target" "alsa-restore.service" ];
+    after = [
+      "sound.target"
+      "alsa-restore.service"
+    ];
     serviceConfig.Type = "oneshot";
     path = [ pkgs.alsa-utils ];
     script = ''

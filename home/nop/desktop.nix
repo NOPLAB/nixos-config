@@ -1,9 +1,23 @@
 # GUI applications, enabled with the NixOS profiles.desktop.enable option.
-{ lib, osConfig, pkgs, inputs, ... }:
+{
+  lib,
+  osConfig,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  officeApps = [ "Word" "Excel" "PowerPoint" "Outlook" "OneNote" "Access" "Publisher" ];
+  officeApps = [
+    "Word"
+    "Excel"
+    "PowerPoint"
+    "Outlook"
+    "OneNote"
+    "Access"
+    "Publisher"
+  ];
 in
 
 {
@@ -25,15 +39,17 @@ in
       pkgs.tern
     ];
 
-    xdg.desktopEntries = builtins.listToAttrs (map (app: {
-      name = "microsoft-365-${lib.toLower app}";
-      value = {
-        name = "Microsoft ${app}";
-        exec = ''${pkgs.bottles-office}/bin/bottles-cli run -b Microsoft-365 -p "Microsoft ${app}"'';
-        icon = "applications-office";
-        categories = [ "Office" ];
-        terminal = false;
-      };
-    }) officeApps);
+    xdg.desktopEntries = builtins.listToAttrs (
+      map (app: {
+        name = "microsoft-365-${lib.toLower app}";
+        value = {
+          name = "Microsoft ${app}";
+          exec = ''${pkgs.bottles-office}/bin/bottles-cli run -b Microsoft-365 -p "Microsoft ${app}"'';
+          icon = "applications-office";
+          categories = [ "Office" ];
+          terminal = false;
+        };
+      }) officeApps
+    );
   };
 }

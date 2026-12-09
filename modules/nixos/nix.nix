@@ -4,7 +4,10 @@
   nixpkgs.config.allowUnfree = true;
 
   nix = {
-    settings.experimental-features = [ "nix-command" "flakes" ];
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     settings.extra-substituters = [
       "https://ros.cachix.org"
       "https://cache.numtide.com"

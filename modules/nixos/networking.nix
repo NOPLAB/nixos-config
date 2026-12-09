@@ -1,8 +1,12 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  options.profiles.vpn.enable =
-    lib.mkEnableOption "Tailscale and the SoftEther client for the university VPN";
+  options.profiles.vpn.enable = lib.mkEnableOption "Tailscale and the SoftEther client for the university VPN";
 
   config = lib.mkMerge [
     {

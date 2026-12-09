@@ -1,4 +1,9 @@
-{ bottles, bottles-unwrapped, fetchFromGitHub, python3Packages }:
+{
+  bottles,
+  bottles-unwrapped,
+  fetchFromGitHub,
+  python3Packages,
+}:
 
 bottles.override {
   bottles-unwrapped = bottles-unwrapped.overrideAttrs (old: {

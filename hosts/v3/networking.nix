@@ -2,7 +2,10 @@
 
 let
   # USB有線アダプタ（Realtek）。挿すポートで名前が変わるので、両方を許可する。
-  interfaces = [ "enp198s0f4u1u3" "enp198s0f3u1u3" ];
+  interfaces = [
+    "enp198s0f4u1u3"
+    "enp198s0f3u1u3"
+  ];
   mac = "6C:1F:F7:D5:07:D0";
   raspicat = "192.168.1.50";
 in
@@ -51,7 +54,10 @@ in
   # Allow clients to reach NetworkManager's shared DNS/DHCP service.
   networking.firewall.interfaces = lib.genAttrs interfaces (_: {
     allowedTCPPorts = [ 53 ];
-    allowedUDPPorts = [ 53 67 ];
+    allowedUDPPorts = [
+      53
+      67
+    ];
   });
 
   # DDSは動的なUDPポートを使うため、実機Piからの受信を送信元で限定する。
