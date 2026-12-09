@@ -21,7 +21,8 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 - `modules/nixos/`: システム、ネットワーク、デスクトップ、開発環境などのNixOS設定
 - `home/nop/`: ユーザー情報、アプリ一覧、Fish・tmux・NeovimのHome Manager設定
 - `dotfiles/`: Home Managerで配置する設定ファイル
-- `pkgs/`: 独自パッケージ定義
+- `pkgs/`: 独自パッケージ定義（`overlays/` 経由で `pkgs.tern` などとして使用、`nix build .#tern` で単体ビルド）
+- `overlays/`: `pkgs/` の独自パッケージと、llm-agents側の新しいnixpkgs（`pkgs.newerPkgs`）を追加するoverlay
 
 機種ごとに `hosts/v3/`、`hosts/desktop/` のように分けます。
 現在の `nixosConfigurations.nixos` は `hosts/v3/` を読み込みます。

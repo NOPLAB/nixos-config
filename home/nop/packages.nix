@@ -2,13 +2,6 @@
 
 let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  # Use newer desktop packages pinned by llm-agents in flake.lock:
-  # Linux ChatGPT, supported WinBoat Electron, and Office-capable Bottles.
-  desktopPkgs = import inputs.llm-agents.inputs.nixpkgs {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
-  officeBottles = desktopPkgs.callPackage ../../pkgs/bottles.nix { };
   officeApps = [ "Word" "Excel" "PowerPoint" "Outlook" "OneNote" "Access" "Publisher" ];
 in
 
@@ -29,15 +22,15 @@ in
     pkgs.slack
     pkgs.spotify
     pkgs.obsidian
-    (pkgs.callPackage ../../pkgs/solidcraft.nix { })
-    officeBottles
-    desktopPkgs.winboat
-    desktopPkgs.chatgpt
+    pkgs.solidcraft
+    pkgs.bottles-office
+    pkgs.newerPkgs.winboat
+    pkgs.newerPkgs.chatgpt
     agents.hermes-desktop
     (agents.claude-desktop.override {
       commandLineArgs = "--ozone-platform-hint=auto --enable-wayland-ime";
     })
-    (pkgs.callPackage ../../pkgs/tern.nix { })
+    pkgs.tern
   ];
 
   xdg.desktopEntries = lib.mkIf osConfig.profiles.desktop.enable (
@@ -45,7 +38,7 @@ in
       name = "microsoft-365-${lib.toLower app}";
       value = {
         name = "Microsoft ${app}";
-        exec = ''${officeBottles}/bin/bottles-cli run -b Microsoft-365 -p "Microsoft ${app}"'';
+        exec = ''${pkgs.bottles-office}/bin/bottles-cli run -b Microsoft-365 -p "Microsoft ${app}"'';
         icon = "applications-office";
         categories = [ "Office" ];
         terminal = false;

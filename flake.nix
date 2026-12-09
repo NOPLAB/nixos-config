@@ -28,13 +28,27 @@
         }
       ];
 
+      overlay = import ./overlays inputs;
+
       mkHost = modules: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
-        modules = modules ++ homeManager;
+        modules = [ { nixpkgs.overlays = [ overlay ]; } ] ++ modules ++ homeManager;
       };
     in
     {
+      overlays.default = overlay;
+
+      packages.x86_64-linux =
+        let
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            overlays = [ overlay ];
+            config.allowUnfree = true;
+          };
+        in
+        { inherit (pkgs) tern solidcraft bottles-office; };
+
       devShells.x86_64-linux.ros2-humble =
         inputs.nix-ros-overlay.devShells.x86_64-linux.example-ros2-desktop-humble;
 
