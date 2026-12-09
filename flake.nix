@@ -60,6 +60,16 @@
       # nix fmt: format every .nix file with nixfmt.
       formatter.${system} = pkgs.nixfmt-tree;
 
+      # nix flake check: formatting plus a full build of every host.
+      checks.${system} = {
+        formatting = pkgs.runCommand "check-formatting" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
+          cd ${self}
+          find . -name '*.nix' -exec nixfmt --check {} +
+          touch $out
+        '';
+      }
+      // builtins.mapAttrs (_: host: host.config.system.build.toplevel) self.nixosConfigurations;
+
       devShells.x86_64-linux.ros2-humble =
         inputs.nix-ros-overlay.devShells.x86_64-linux.example-ros2-desktop-humble;
 
