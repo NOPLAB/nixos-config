@@ -5,7 +5,7 @@ let
   version = "0.44.1";
   src = fetchurl {
     url = "https://github.com/tangency-labs/solidcraft/releases/download/v${version}/solidcraft-${version}-linux-x86_64.AppImage";
-    sha256 = "6e472bd7f557a3c0564e4548c460b1b84d906237c68af327e57d946b13e51cf4";
+    hash = "sha256-bkcr1/VXo8BWTkVIxGCxuE2QYjfGivMn5X2UaxPlHPQ=";
   };
   contents = appimageTools.extractType2 { inherit pname version src; };
 in
