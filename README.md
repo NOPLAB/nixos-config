@@ -61,7 +61,13 @@ direnv allow
 ```
 
 `.direnv/` はプロジェクトのGit除外設定に追加してください。
-Node・Rustなど既存の開発ツールは引き続きシステム全体で利用できます。
+Node.jsはfnm、Rustはrustupで管理します（NixのnodejsとcargoはPATHの競合を避けるため入れていません）。
+初回は次でバージョンを選びます。
+
+```bash
+fnm install --lts && fnm default lts-latest
+rustup default stable
+```
 
 ## ROS 2 Humble
 

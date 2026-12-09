@@ -3,6 +3,9 @@
 {
   virtualisation.docker.enable = true;
 
+  # Run prebuilt dynamic binaries such as fnm-installed Node.js.
+  programs.nix-ld.enable = true;
+
   environment.systemPackages = with pkgs; [
     git
     git-lfs
@@ -17,8 +20,8 @@
     lua-language-server
     stylua
 
-    nodejs
     bun
+    # Node.js versions are managed per user with fnm.
     fnm
     pnpm
 
