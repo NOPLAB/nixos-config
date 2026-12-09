@@ -33,6 +33,7 @@ in
     officeBottles
     desktopPkgs.winboat
     desktopPkgs.chatgpt
+    agents.hermes-desktop
     (agents.claude-desktop.override {
       commandLineArgs = "--ozone-platform-hint=auto --enable-wayland-ime";
     })
