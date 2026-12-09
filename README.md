@@ -49,7 +49,7 @@ RSJ用のTeX・Ghostscript・Poppler・Pythonはシステム全体ではなく�
 
 ```bash
 cd ~/dev/lab/RSJ
-nix develop ~/nixos-config#tex
+nix develop /etc/nixos#tex
 make check
 ```
 
