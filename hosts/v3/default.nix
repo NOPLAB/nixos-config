@@ -15,7 +15,7 @@
   fileSystems."/mnt/windows" = {
     device = "/dev/disk/by-uuid/B8525008524FCA38";
     fsType = "ntfs3";
-    options = [ "ro" "nofail" ];
+    options = [ "rw" "nofail" "uid=1000" "gid=100" "umask=0022" ];
   };
 
   # Compatibility baseline for this installation; keep across release upgrades.
