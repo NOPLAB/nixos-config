@@ -1,6 +1,11 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
+  imports = [
+    ./fonts.nix
+    ./input-method.nix
+  ];
+
   options.profiles.desktop.enable = lib.mkEnableOption "the Plasma desktop and graphical applications";
 
   config = lib.mkIf config.profiles.desktop.enable {
@@ -47,5 +52,7 @@
       enable = true;
       polkitPolicyOwners = [ "nop" ];
     };
+
+    users.users.nop.packages = [ pkgs.kdePackages.kate ];
   };
 }

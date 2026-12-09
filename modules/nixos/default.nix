@@ -4,11 +4,10 @@
   imports = [
     ./system.nix
     ./networking.nix
-    ./desktop.nix
+    ./desktop
     ./locale.nix
     ./users.nix
     ./nix.nix
     ./development.nix
-    ./fonts.nix
   ];
 }

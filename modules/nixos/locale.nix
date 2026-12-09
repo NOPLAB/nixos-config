@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ ... }:
 
 {
   time.timeZone = "Asia/Tokyo";
@@ -15,16 +15,6 @@
       LC_PAPER = "ja_JP.UTF-8";
       LC_TELEPHONE = "ja_JP.UTF-8";
       LC_TIME = "ja_JP.UTF-8";
-    };
-
-    inputMethod = lib.mkIf config.profiles.desktop.enable {
-      enable = true;
-      type = "fcitx5";
-      fcitx5.waylandFrontend = true;
-      fcitx5.addons = with pkgs; [
-        fcitx5-mozc
-        fcitx5-gtk
-      ];
     };
   };
 }
