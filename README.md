@@ -87,13 +87,15 @@ colcon --help
 再構築前に一度だけNixストアへ登録してください。
 
 ```bash
-nix-store --add-fixed sha256 ~/Downloads/Tern-0.9.40-linux-x86_64.tar.gz
+# <version> は pkgs/tern.nix の version と同じ値
+nix-store --add-fixed sha256 ~/Downloads/Tern-<version>-linux-x86_64.tar.gz
 sudo nixos-rebuild switch --flake /etc/nixos#nixos
 ```
 
 登録後のビルドはDownloadsを参照せず、固定したSHA-256で内容を検証します。
 ストアのGCで削除された場合は再登録してください。
-更新時は `pkgs/tern.nix` の `version`、案内URL、`hash` とこの登録コマンドを更新します。
+更新時は `pkgs/tern.nix` の `version` と `hash` を更新します。
+正確な登録コマンドは、未登録の状態で再構築したときのエラーメッセージにも表示されます。
 
 ## ChatGPT / Claude
 
