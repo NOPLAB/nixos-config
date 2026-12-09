@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -14,7 +14,7 @@
 
   # WSL manages the network and resolv.conf itself.
   networking.hostName = "wsl";
-  networking.networkmanager.enable = lib.mkForce false;
+  networking.networkmanager.enable = false;
 
   # Compatibility baseline for this installation; keep across release upgrades.
   system.stateVersion = "26.05";

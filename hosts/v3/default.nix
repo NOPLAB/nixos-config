@@ -11,6 +11,7 @@
 
   networking.hostName = "nixos";
   profiles.desktop.enable = true;
+  profiles.vpn.enable = true;
 
   fileSystems."/mnt/windows" = {
     device = "/dev/disk/by-uuid/B8525008524FCA38";

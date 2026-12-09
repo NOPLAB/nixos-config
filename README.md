@@ -155,6 +155,7 @@ Home Manager側はNixOSの `osConfig.profiles.desktop.enable` を参照します
 `profiles.desktop.enable = false;` とします。`hosts/v3/` のディスク・音声・
 ブートローダー設定は読み込みません。WSLがネットワークとresolv.confを管理するため
 NetworkManagerは無効にし、ホスト名は `wsl` にしています。
+Tailscale・SoftEther（`profiles.vpn.enable`）はWindows側で使うため、WSLでは有効にしません。
 
 ```bash
 sudo nixos-rebuild switch --flake /etc/nixos#wsl
