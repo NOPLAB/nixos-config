@@ -27,6 +27,12 @@
           home-manager.extraSpecialArgs = { inherit inputs; };
         }
       ];
+
+      mkHost = modules: nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = modules ++ homeManager;
+      };
     in
     {
       devShells.x86_64-linux.ros2-humble =
@@ -36,17 +42,11 @@
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
       };
 
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [ ./hosts/v3 ] ++ homeManager;
-      };
+      nixosConfigurations.nixos = mkHost [ ./hosts/v3 ];
 
-      nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          inputs.nixos-wsl.nixosModules.default
-          ./hosts/wsl
-        ] ++ homeManager;
-      };
+      nixosConfigurations.wsl = mkHost [
+        inputs.nixos-wsl.nixosModules.default
+        ./hosts/wsl
+      ];
     };
 }
