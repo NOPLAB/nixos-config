@@ -24,8 +24,8 @@
 
     uv
 
+    # Provides cargo/rustc proxies; pick toolchains with rustup.
     rustup
-    cargo
 
     probe-rs-tools
     usbutils
