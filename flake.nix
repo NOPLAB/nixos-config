@@ -11,6 +11,7 @@
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+    hermes.url = "github:NousResearch/hermes-agent/v1.0.0";
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";
   };
 

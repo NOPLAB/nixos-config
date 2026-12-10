@@ -9,6 +9,7 @@
 
 let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  hermes = inputs.hermes.packages.${pkgs.stdenv.hostPlatform.system};
   officeApps = [
     "Word"
     "Excel"
@@ -32,7 +33,7 @@ in
       pkgs.bottles-office
       pkgs.newerPkgs.winboat
       pkgs.newerPkgs.chatgpt
-      agents.hermes-desktop
+      hermes.desktop
       (agents.claude-desktop.override {
         commandLineArgs = "--ozone-platform-hint=auto --enable-wayland-ime";
       })

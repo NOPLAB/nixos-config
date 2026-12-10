@@ -2,6 +2,7 @@
 
 let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  hermes = inputs.hermes.packages.${pkgs.stdenv.hostPlatform.system};
 in
 
 {
@@ -13,7 +14,7 @@ in
     agents.claude-code
     agents.codex
     agents.antigravity-cli
-    agents.hermes-agent
+    hermes.default
     agents.omo-ai
   ];
 }
