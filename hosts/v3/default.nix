@@ -6,6 +6,7 @@
     ./audio.nix
     ./system.nix
     ./networking.nix
+    ./serial.nix
     ../../modules/nixos
   ];
 

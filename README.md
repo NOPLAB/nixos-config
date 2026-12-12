@@ -226,6 +226,17 @@ chronyc waitsync 30 0.01
 表示されることを確認してください。PCの上流を切っても同じ同期先が選ばれることが、
 オフライン運用の確認になります。
 
+## V3のUSBシリアル（FTDI）
+
+`hosts/v3/serial.nix` で、FTDI 製 USB-シリアル変換器（近藤 ICS 用の RS-485 変換器など）の
+`latency_timer` を挿した時点で 16 ms から 1 ms にします。既定値のままだとサーボとの 1 往復が
+約 16 ms かかり、計測ループが約 50 Hz に制限されます。ユーザー `nop` は `dialout` グループに入っているので、
+`/dev/ttyUSB*` は sudo なしで開けます。反映後は変換器を挿し直し、次で確認します。
+
+```bash
+cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer  # 1
+```
+
 ## 整形とチェック
 
 ```bash
