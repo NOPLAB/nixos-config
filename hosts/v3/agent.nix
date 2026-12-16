@@ -8,10 +8,13 @@
 # 実験やビルドは rootless の Podman コンテナの中で行う。
 {
   users.groups.agent-share = { };
+  users.groups.agent = { };
 
   users.users.agent = {
     isNormalUser = true;
     description = "Hermes agent (restricted)";
+    # 主グループを users にしない（users に読める nop のファイルを見せない）。
+    group = "agent";
     shell = pkgs.bash;
     # wheel・docker・dialout には入れない（root 相当や実機の操作をさせない）。
     extraGroups = [ "agent-share" ];

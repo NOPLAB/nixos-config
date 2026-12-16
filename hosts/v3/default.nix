@@ -23,7 +23,7 @@
       "nofail"
       "uid=1000"
       "gid=100"
-      "umask=0022"
+      "umask=0077"
     ];
   };
 
