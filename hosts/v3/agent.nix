@@ -4,6 +4,7 @@
 # nop のホーム・sudo・docker には触れられない。やり取りは /srv/agent の中だけで行う。
 #   /srv/agent/share         エージェントが置いたファイル（nop は ~/Downloads/agent から読む）
 #   /srv/agent/dev           nop の ~/dev（読み取り専用）
+#   /srv/agent/downloads     nop の ~/Downloads（読み取り専用）
 # 実験やビルドは rootless の Podman コンテナの中で行う。
 {
   imports = [ ./agent-approve.nix ];
@@ -31,6 +32,17 @@
   # 書き込みはできない。nop が 600 などにしたファイルは今まで通り読めない。
   fileSystems."/srv/agent/dev" = {
     device = "/home/nop/dev";
+    fsType = "none";
+    options = [
+      "bind"
+      "ro"
+      "nofail"
+    ];
+  };
+
+  # ~/Downloads も同じく読み取り専用で見せる（/srv/agent/downloads）。
+  fileSystems."/srv/agent/downloads" = {
+    device = "/home/nop/Downloads";
     fsType = "none";
     options = [
       "bind"
