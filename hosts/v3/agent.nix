@@ -2,7 +2,7 @@
 
 # エージェント（nopp-server の Hermes）専用の、権限を絞ったユーザー。
 # nop のホーム・sudo・docker には触れられない。やり取りは /srv/agent の中だけで行う。
-#   /srv/agent/share         エージェントが置いたファイル（nop は ~/Downloads/agent から読む）
+#   /srv/agent/share         受け渡しフォルダ。実体は nop の ~/share（両方から読み書きできる）
 #   /srv/agent/dev           nop の ~/dev（読み取り専用）
 #   /srv/agent/downloads     nop の ~/Downloads（読み取り専用）
 # 実験やビルドは rootless の Podman コンテナの中で行う。
@@ -54,15 +54,21 @@
   # setgid 付きなので、中に作ったファイルは agent-share グループになる。
   systemd.tmpfiles.rules = [
     "d /srv/agent 0750 agent agent-share -"
-    "d /srv/agent/share 2770 agent agent-share -"
+    "d /srv/agent/share 0750 agent agent-share -"
+    "d /home/nop/share 2770 nop agent-share -"
+    "A+ /home/nop/share - - - - default:group:agent-share:rwX,group:agent-share:rwX,default:user:nop:rwX"
   ];
 
-  # nop からは ~/Downloads/agent で見える。
-  home-manager.users.nop =
-    { config, ... }:
-    {
-      home.file."Downloads/agent".source = config.lib.file.mkOutOfStoreSymlink "/srv/agent/share";
-    };
+  # 受け渡しフォルダの実体は nop の ~/share。agent には /srv/agent/share として見せる。
+  # 中に作ったファイルは、ACL でお互いに読み書きできるようにする。
+  fileSystems."/srv/agent/share" = {
+    device = "/home/nop/share";
+    fsType = "none";
+    options = [
+      "bind"
+      "nofail"
+    ];
+  };
 
   # 隔離した実験環境。docker（root 相当）とは別に、ユーザーごとの rootless コンテナを使う。
   virtualisation.podman.enable = true;
