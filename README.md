@@ -26,7 +26,7 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 - `overlays/`: `pkgs/` の独自パッケージと、llm-agents側の新しいnixpkgs（`pkgs.newerPkgs`）を追加するoverlay
 
 機種ごとに `hosts/v3/`、`hosts/desktop/` のように分けます。
-現在の `nixosConfigurations.nixos` は `hosts/v3/` を読み込みます。
+現在の `nixosConfigurations.nopp-v3` は `hosts/v3/` を読み込みます。
 Desktopを追加する場合は、その実機で生成した `hardware-configuration.nix` と
 専用の `default.nix` を `hosts/desktop/` に置き、flakeの構成を追加します。
 ディスクUUID・マウント設定は機種ごとに指定し、V3の値を流用しないでください。
@@ -35,7 +35,7 @@ Desktopを追加する場合は、その実機で生成した `hardware-configur
 設定は `flake.nix` から読み込みます。再構築コマンドは従来どおりです。
 
 ```bash
-sudo nixos-rebuild switch --flake /etc/nixos#nixos
+sudo nixos-rebuild switch --flake /etc/nixos#nopp-v3
 ```
 
 ## 開発環境とdirenv
@@ -97,7 +97,7 @@ colcon --help
 ```bash
 # <version> は pkgs/tern.nix の version と同じ値
 nix-store --add-fixed sha256 ~/Downloads/Tern-<version>-linux-x86_64.tar.gz
-sudo nixos-rebuild switch --flake /etc/nixos#nixos
+sudo nixos-rebuild switch --flake /etc/nixos#nopp-v3
 ```
 
 登録後のビルドはDownloadsを参照せず、固定したSHA-256で内容を検証します。
@@ -200,7 +200,7 @@ USB LANアダプター変更時は同ファイルの `interface` を更新して
 自身の時計を配信します。オフラインでは2台の時刻はそろいますが、
 PCの時計がずれていれば正しいUTCにはなりません。
 
-PC側は `sudo nixos-rebuild switch --flake /etc/nixos#nixos` で反映します。
+PC側は `sudo nixos-rebuild switch --flake /etc/nixos#nopp-v3` で反映します。
 再構築前にツールだけ使う場合は、Nix shellから起動できます（サービスは起動しません）。
 
 ```bash

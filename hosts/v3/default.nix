@@ -10,7 +10,7 @@
     ../../modules/nixos
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "nopp-v3";
   profiles.desktop.enable = true;
   profiles.vpn.enable = true;
 

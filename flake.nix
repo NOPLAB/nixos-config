@@ -78,7 +78,7 @@
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
       };
 
-      nixosConfigurations.nixos = mkHost [ ./hosts/v3 ];
+      nixosConfigurations.nopp-v3 = mkHost [ ./hosts/v3 ];
 
       nixosConfigurations.wsl = mkHost [
         inputs.nixos-wsl.nixosModules.default
