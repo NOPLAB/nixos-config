@@ -6,6 +6,8 @@
 #   /srv/agent/dev           nop の ~/dev（読み取り専用）
 # 実験やビルドは rootless の Podman コンテナの中で行う。
 {
+  imports = [ ./agent-approve.nix ];
+
   users.groups.agent-share = { };
   users.groups.agent = { };
 
