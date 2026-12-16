@@ -3,8 +3,7 @@
 # エージェント（nopp-server の Hermes）専用の、権限を絞ったユーザー。
 # nop のホーム・sudo・docker には触れられない。やり取りは /srv/agent の中だけで行う。
 #   /srv/agent/share         エージェントが置いたファイル（nop は ~/Downloads/agent から読む）
-#   /srv/agent/nixos-config.git  エージェントが commit を置く bare リポジトリ
-#                            （nop が `git pull agent main` で取り込み、switch は nop が行う）
+#   /srv/agent/dev           nop の ~/dev（読み取り専用）
 # 実験やビルドは rootless の Podman コンテナの中で行う。
 {
   users.groups.agent-share = { };
@@ -25,6 +24,18 @@
 
   # nop も受け渡しフォルダを読み書きできるようにする。
   users.users.nop.extraGroups = [ "agent-share" ];
+
+  # nop の ~/dev を agent から読み取り専用で見せる（/srv/agent/dev）。
+  # 書き込みはできない。nop が 600 などにしたファイルは今まで通り読めない。
+  fileSystems."/srv/agent/dev" = {
+    device = "/home/nop/dev";
+    fsType = "none";
+    options = [
+      "bind"
+      "ro"
+      "nofail"
+    ];
+  };
 
   # setgid 付きなので、中に作ったファイルは agent-share グループになる。
   systemd.tmpfiles.rules = [
