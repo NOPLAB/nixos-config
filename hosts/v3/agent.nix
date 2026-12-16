@@ -1,0 +1,51 @@
+{ pkgs, ... }:
+
+# エージェント（nopp-server の Hermes）専用の、権限を絞ったユーザー。
+# nop のホーム・sudo・docker には触れられない。やり取りは /srv/agent の中だけで行う。
+#   /srv/agent/share         エージェントが置いたファイル（nop は ~/Downloads/agent から読む）
+#   /srv/agent/nixos-config.git  エージェントが commit を置く bare リポジトリ
+#                            （nop が `git pull agent main` で取り込み、switch は nop が行う）
+# 実験やビルドは rootless の Podman コンテナの中で行う。
+{
+  users.groups.agent-share = { };
+
+  users.users.agent = {
+    isNormalUser = true;
+    description = "Hermes agent (restricted)";
+    shell = pkgs.bash;
+    # wheel・docker・dialout には入れない（root 相当や実機の操作をさせない）。
+    extraGroups = [ "agent-share" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFsSFQ1bfDz8wxPvzPfwbuInsRjgKrUi2usMDg2s6PjO hermes-agents@nopp-server"
+    ];
+  };
+
+  # nop も受け渡しフォルダを読み書きできるようにする。
+  users.users.nop.extraGroups = [ "agent-share" ];
+
+  # setgid 付きなので、中に作ったファイルは agent-share グループになる。
+  systemd.tmpfiles.rules = [
+    "d /srv/agent 0750 agent agent-share -"
+    "d /srv/agent/share 2770 agent agent-share -"
+  ];
+
+  # nop からは ~/Downloads/agent で見える。
+  home-manager.users.nop =
+    { config, ... }:
+    {
+      home.file."Downloads/agent".source = config.lib.file.mkOutOfStoreSymlink "/srv/agent/share";
+    };
+
+  # 隔離した実験環境。docker（root 相当）とは別に、ユーザーごとの rootless コンテナを使う。
+  virtualisation.podman.enable = true;
+  virtualisation.containers.enable = true;
+
+  # agent の SSH では転送や X11 を使わせない。
+  services.openssh.extraConfig = ''
+    Match User agent
+      AllowTcpForwarding no
+      AllowStreamLocalForwarding no
+      X11Forwarding no
+      PermitTunnel no
+  '';
+}

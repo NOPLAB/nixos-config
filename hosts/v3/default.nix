@@ -7,6 +7,7 @@
     ./system.nix
     ./networking.nix
     ./serial.nix
+    ./agent.nix
     ../../modules/nixos
   ];
 
