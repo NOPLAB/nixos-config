@@ -15,6 +15,5 @@ in
     agents.codex
     agents.antigravity-cli
     hermes.default
-    agents.omo-ai
   ];
 }
