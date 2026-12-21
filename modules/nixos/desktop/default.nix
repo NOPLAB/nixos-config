@@ -34,6 +34,15 @@
       kwallet.enable = true;
     };
     services.printing.enable = true;
+    # AirPrint / IPP Everywhere 対応プリンター（Canon imagePROGRAF TC-21 など）を
+    # ドライバーなしで見つけて使えるようにする。
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+    # USB 接続でも IPP-over-USB でドライバーなしに印刷できるようにする。
+    services.ipp-usb.enable = true;
 
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
