@@ -3,6 +3,7 @@
 {
   imports = [
     ./desktop.nix
+    ./hyprland.nix
     ./packages.nix
     ./shell.nix
     ./neovim.nix

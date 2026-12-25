@@ -1,0 +1,77 @@
+configuration {
+  modi: "drun,window,run";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  terminal: "tern";
+  display-drun: "アプリ";
+  display-window: "ウィンドウ";
+  display-run: "実行";
+  drun-display-format: "{name}";
+}
+
+* {
+  font: "Noto Sans CJK JP 12";
+  bg: rgba(7, 9, 13, 82%);
+  field: rgba(20, 30, 41, 80%);
+  picked: rgba(92, 200, 245, 24%);
+  text: #c8d3f5;
+  dim: #828bb8;
+  cyan: #7dcfff;
+  background-color: transparent;
+  text-color: @text;
+}
+
+window {
+  width: 600px;
+  background-color: @bg;
+  border: 2px;
+  border-color: rgba(125, 207, 255, 45%);
+  border-radius: 22px;
+}
+
+mainbox {
+  padding: 16px;
+  spacing: 12px;
+}
+
+inputbar {
+  padding: 12px 16px;
+  spacing: 12px;
+  background-color: @field;
+  border-radius: 16px;
+  children: [ prompt, entry ];
+}
+
+prompt {
+  text-color: @cyan;
+}
+
+entry {
+  placeholder: "入力して探す";
+  placeholder-color: @dim;
+}
+
+listview {
+  lines: 8;
+  spacing: 4px;
+  scrollbar: false;
+}
+
+element {
+  padding: 9px 12px;
+  spacing: 12px;
+  border-radius: 14px;
+}
+
+element selected {
+  background-color: @picked;
+}
+
+element-icon {
+  size: 26px;
+}
+
+element-text {
+  vertical-align: 0.5;
+  text-color: inherit;
+}

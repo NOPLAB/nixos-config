@@ -8,6 +8,7 @@
 {
   imports = [
     ./fonts.nix
+    ./hyprland.nix
     ./input-method.nix
   ];
 
