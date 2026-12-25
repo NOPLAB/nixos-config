@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  requireFile,
+  fetchurl,
   autoPatchelfHook,
   makeWrapper,
   makeDesktopItem,
@@ -19,17 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tern";
-  version = "0.9.43";
+  version = "1.0.4";
 
-  # Downloads require a Stencil login; an unauthenticated fetch returns HTML.
-  src = requireFile {
-    name = "Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-EyGp+GJdxob/2H1Up3GS/t3/dB3o4RBk/XMmlnLKXjs=";
-    message = ''
-      Download Tern ${finalAttrs.version} while signed in to Stencil, then run:
-        nix-store --add-fixed sha256 ~/Downloads/Tern-${finalAttrs.version}-linux-x86_64.tar.gz
-      Download page: https://stencil.so/tern
-    '';
+  src = fetchurl {
+    url = "https://github.com/stencil-hq/tern/releases/download/v${finalAttrs.version}/Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
+    hash = "sha256-phlvhMOvxt6O3O+R7/j+QrpsJhfK2B4pE+VlkAw9SX4=";
   };
 
   nativeBuildInputs = [
@@ -85,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Stencil's native terminal";
     homepage = "https://stencil.so/tern";
-    license = lib.licenses.unfree;
+    license = lib.licenses.mit;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "tern";
   };
