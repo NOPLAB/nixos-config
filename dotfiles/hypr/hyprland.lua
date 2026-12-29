@@ -46,9 +46,9 @@ hl.config({
         inactive_opacity = 0.96,
         shadow = {
             enabled      = true,
-            range        = 18,
-            render_power = 3,
-            color          = "rgba(7dcfff40)",
+            range        = 10,
+            render_power = 4,
+            color          = "rgba(7dcfff1a)",
             color_inactive = "rgba(00000099)",
         },
         blur = {
