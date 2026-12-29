@@ -28,6 +28,11 @@
       };
     };
     services.desktopManager.plasma6.enable = true;
+    # QML modules the audio page of System Settings needs but does not pull in.
+    environment.systemPackages = with pkgs.kdePackages; [
+      kirigami-addons
+      kitemmodels
+    ];
     services.fprintd.enable = true;
     # SDDM includes the login PAM stack. KWallet needs the login password.
     security.pam.services.login = {
