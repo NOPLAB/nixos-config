@@ -16,6 +16,14 @@ let
     nativeBuildInputs = [ pkgs.resvg ];
   } "resvg ${../../dotfiles/hypr/wallpaper.svg} $out";
 
+  launchApp = pkgs.writeShellScriptBin "launch-app" ''
+    dir=$1
+    shift
+    exec ${pkgs.systemd}/bin/systemd-run --user --quiet --collect --slice=app.slice --property=ExitType=cgroup \
+      --expand-environment=no --working-directory="''${dir:-$HOME}" \
+      -- ${pkgs.coreutils}/bin/env "$@"
+  '';
+
   # The upstream wrapper points fontconfig at three fonts only, and every app
   # opened from the launcher would inherit that and lose Japanese fonts. Use the
   # system configuration and install those fonts in the profile instead.
@@ -23,6 +31,12 @@ let
     postInstall =
       builtins.replaceStrings [ "--set FONTCONFIG_FILE" ] [ "--set CAELESTIA_UNUSED_FONTCONFIG" ]
         old.postInstall;
+    # Start apps in their own systemd unit. As children of the shell they would
+    # inherit its Qt 6.12 paths and be killed whenever the shell restarts.
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace modules/launcher/services/Apps.qml \
+        --replace-fail 'entry.execute();' 'Quickshell.execDetached(["${launchApp}/bin/launch-app", entry.workingDirectory, ...entry.command]);'
+    '';
   });
   cli = caelestia.inputs.caelestia-cli.packages.${system}.default;
 
