@@ -1,28 +1,31 @@
-SUPER + Space          アプリを探して開く
-SUPER + Return         ターミナル（Tern）
-SUPER + E              ファイル（Dolphin）
+SUPER + Space          Launcher  (type > for actions, wallpaper, colours)
+SUPER + D              Dashboard (calendar, media, performance, weather)
+SUPER + N              Notifications
+SUPER + U              Quick toggles
+SUPER + ,              Shell settings
+SUPER + Escape         Power menu
+SUPER + L              Lock
+SUPER + Return         Terminal (Tern)
+SUPER + E              Files (Dolphin)
 SUPER + B              Firefox
-SUPER + Q              ウィンドウを閉じる
-SUPER + F              最大化 / 戻す
-SUPER + SHIFT + F      全画面 / 戻す
-SUPER + T              並べる / 浮かせる
-SUPER + R              左右と上下の並びを切り替え
-SUPER + 矢印           となりのウィンドウへ移る
-SUPER + SHIFT + 矢印   ウィンドウを動かす
-SUPER + CTRL + 矢印    大きさを変える
-SUPER + 左ドラッグ     マウスで動かす
-SUPER + 右ドラッグ     マウスで大きさを変える
-SUPER + Tab            ウィンドウを探す
-ALT + Tab              次のウィンドウ
-SUPER + 1〜0           作業スペースを切り替え
-SUPER + SHIFT + 1〜0   ウィンドウを作業スペースへ送る
-3本指で左右            作業スペースを切り替え
-SUPER + S              隠しスペースを出す / しまう
-SUPER + ALT + S        ウィンドウを隠しスペースへ送る
-SUPER + V              コピーの履歴
-SUPER + SHIFT + S      範囲を選んでスクリーンショット
-Print                  今の画面をスクリーンショット
-SUPER + N              通知を開く
-SUPER + L              画面ロック
-SUPER + Escape         ログアウト・スリープ・電源
-SUPER + /              この一覧
+SUPER + Q              Close window
+SUPER + F              Maximize / restore
+SUPER + SHIFT + F      Fullscreen / restore
+SUPER + T              Tile / float
+SUPER + R              Switch split direction
+SUPER + Arrow          Focus window
+SUPER + SHIFT + Arrow  Move window
+SUPER + CTRL + Arrow   Resize window
+SUPER + Left drag      Move window with mouse
+SUPER + Right drag     Resize window with mouse
+SUPER + Tab            Find window
+ALT + Tab              Next window
+SUPER + 1-0            Go to workspace
+SUPER + SHIFT + 1-0    Send window to workspace
+3-finger swipe         Switch workspace
+SUPER + S              Show / hide scratch space
+SUPER + ALT + S        Send window to scratch space
+SUPER + V              Clipboard history
+SUPER + SHIFT + S      Screenshot region
+Print                  Screenshot screen
+SUPER + /              This list

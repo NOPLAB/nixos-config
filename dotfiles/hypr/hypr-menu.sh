@@ -1,4 +1,4 @@
-# Usage: hypr-menu power|keys|clipboard|shot-region|shot-screen
+# Usage: hypr-menu keys|clipboard|shot-region|shot-screen|logout
 
 shot_file() {
   mkdir -p "$HOME/Pictures/Screenshots"
@@ -7,30 +7,16 @@ shot_file() {
 
 finish_shot() {
   wl-copy --type image/png <"$1"
-  notify-send -i "$1" "スクリーンショット" "保存して、コピーしたよ"
+  notify-send -i "$1" "Screenshot" "Saved and copied"
 }
 
 case "${1:-}" in
-power)
-  choice=$(printf '%s\n' "󰌾  ロック" "󰒲  スリープ" "󰍃  ログアウト" "󰜉  再起動" "󰐥  電源を切る" |
-    rofi -dmenu -i -p "電源" -theme-str 'window {width: 320px;} listview {lines: 5;}') || exit 0
-  case "$choice" in
-  *ロック) loginctl lock-session ;;
-  *スリープ) systemctl suspend ;;
-  *ログアウト)
-    systemctl --user stop hyprland-session.target
-    hyprctl dispatch 'hl.dsp.exit()'
-    ;;
-  *再起動) systemctl reboot ;;
-  *電源を切る) systemctl poweroff ;;
-  esac
-  ;;
 keys)
-  rofi -dmenu -i -p "キー操作" -theme-str '* {font: "Noto Sans Mono CJK JP 12";} window {width: 720px;} listview {lines: 14;}' \
+  rofi -dmenu -i -p "Keys" -theme-str '* {font: "Noto Sans Mono CJK JP 12";} window {width: 720px;} listview {lines: 14;}' \
     <"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/keys.txt" >/dev/null || true
   ;;
 clipboard)
-  choice=$(cliphist list | rofi -dmenu -i -p "コピーの履歴" -display-columns 2) || exit 0
+  choice=$(cliphist list | rofi -dmenu -i -p "Clipboard" -display-columns 2) || exit 0
   printf '%s' "$choice" | cliphist decode | wl-copy
   ;;
 shot-region)
@@ -45,8 +31,13 @@ shot-screen)
   grim -o "$output" "$file"
   finish_shot "$file"
   ;;
+logout)
+  # Called by the shell, which the first command stops: run both outside of it.
+  systemd-run --user --quiet --collect --setenv=HYPRLAND_INSTANCE_SIGNATURE="$HYPRLAND_INSTANCE_SIGNATURE" \
+    --setenv=PATH="$PATH" bash -c "systemctl --user stop hyprland-session.target; hyprctl dispatch 'hl.dsp.exit()'"
+  ;;
 *)
-  echo "usage: hypr-menu power|keys|clipboard|shot-region|shot-screen" >&2
+  echo "usage: hypr-menu keys|clipboard|shot-region|shot-screen|logout" >&2
   exit 2
   ;;
 esac

@@ -10,6 +10,9 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Uses its own nixpkgs: it needs newer libraries than the stable release has.
+    caelestia-shell.url = "github:caelestia-dots/shell/v2.7.0";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     hermes.url = "github:NousResearch/hermes-agent/v1.1.1";
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";

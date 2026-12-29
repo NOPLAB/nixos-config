@@ -103,15 +103,23 @@ local function run(keys, cmd, opts)
     hl.bind(keys, hl.dsp.exec_cmd(cmd), opts)
 end
 
+-- Caelestia のパネルを開く / 閉じる。
+local function panel(keys, name, opts)
+    hl.bind(keys, hl.dsp.global("caelestia:" .. name), opts)
+end
+
 run("SUPER + Return", terminal)
 run("SUPER + E", files)
 run("SUPER + B", browser)
-run("SUPER + Space", "rofi -show drun")
+panel("SUPER + Space", "launcher")
+panel("SUPER + D", "dashboard")
+panel("SUPER + N", "sidebar")
+panel("SUPER + U", "utilities")
+panel("SUPER + comma", "nexus")
+panel("SUPER + Escape", "session")
 run("SUPER + Tab", "rofi -show window")
 run("SUPER + V", "hypr-menu clipboard")
 run("SUPER + slash", "hypr-menu keys")
-run("SUPER + Escape", "hypr-menu power")
-run("SUPER + N", "swaync-client -t -sw")
 run("SUPER + L", "loginctl lock-session")
 run("SUPER + SHIFT + S", "hypr-menu shot-region")
 run("Print", "hypr-menu shot-screen")
@@ -152,8 +160,8 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 local held = { locked = true, repeating = true }
 run("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", held)
 run("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", held)
-run("XF86MonBrightnessUp", "brightnessctl -e4 -n2 set 5%+", held)
-run("XF86MonBrightnessDown", "brightnessctl -e4 -n2 set 5%-", held)
+panel("XF86MonBrightnessUp", "brightnessUp", held)
+panel("XF86MonBrightnessDown", "brightnessDown", held)
 local once = { locked = true }
 run("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", once)
 run("XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", once)
@@ -176,6 +184,6 @@ hl.window_rule({
 })
 hl.window_rule({ name = "float-pip", match = { title = "^(Picture-in-Picture|ピクチャーインピクチャー)$" }, float = true, pin = true })
 
-for _, ns in ipairs({ "waybar", "rofi", "swaync-control-center", "swaync-notification-window" }) do
+for _, ns in ipairs({ "rofi" }) do
     hl.layer_rule({ name = "blur-" .. ns, match = { namespace = "^" .. ns .. "$" }, blur = true, ignore_alpha = 0.3 })
 end

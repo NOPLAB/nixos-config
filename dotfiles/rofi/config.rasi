@@ -3,9 +3,9 @@ configuration {
   show-icons: true;
   icon-theme: "Papirus-Dark";
   terminal: "tern";
-  display-drun: "アプリ";
-  display-window: "ウィンドウ";
-  display-run: "実行";
+  display-drun: "Apps";
+  display-window: "Windows";
+  display-run: "Run";
   drun-display-format: "{name}";
 }
 
@@ -47,7 +47,7 @@ prompt {
 }
 
 entry {
-  placeholder: "入力して探す";
+  placeholder: "Type to search";
   placeholder-color: @dim;
 }
 

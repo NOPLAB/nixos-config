@@ -1,0 +1,21 @@
+{
+  "theme": {
+    "targets": {
+      "terminal": false,
+      "hypr": false,
+      "discord": false,
+      "spicetify": false,
+      "pandora": false,
+      "fuzzel": false,
+      "btop": false,
+      "nvtop": false,
+      "htop": false,
+      "gtk": false,
+      "qt": false,
+      "warp": false,
+      "chromium": false,
+      "zed": false,
+      "cava": false
+    }
+  }
+}

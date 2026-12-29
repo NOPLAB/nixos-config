@@ -1,0 +1,33 @@
+{
+  "general": {
+    "apps": {
+      "terminal": ["tern"],
+      "audio": ["pwvucontrol"],
+      "playback": ["mpv"],
+      "explorer": ["dolphin"]
+    },
+    "idle": {
+      "lockBeforeSleep": false,
+      "timeouts": []
+    }
+  },
+  "background": {
+    "desktopClock": {
+      "enabled": true,
+      "position": "bottom-right"
+    }
+  },
+  "lock": {
+    "enabled": false
+  },
+  "services": {
+    "weatherLocation": "35.68,140.02",
+    "weatherUnits": "Celsius",
+    "clockFormat": "TwentyFourHour"
+  },
+  "session": {
+    "commands": {
+      "logout": ["hypr-menu", "logout"]
+    }
+  }
+}
