@@ -14,7 +14,7 @@
     caelestia-shell.url = "github:caelestia-dots/shell/v2.7.0";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
-    hermes.url = "github:NousResearch/hermes-agent/v1.1.1";
+    hermes.url = "github:NousResearch/hermes-agent/v1.1.2";
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";
   };
 
