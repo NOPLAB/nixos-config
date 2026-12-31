@@ -6,7 +6,7 @@ SUPER + ,              Shell settings
 SUPER + Escape         Power menu
 SUPER + L              Lock
 SUPER + Return         Terminal (Tern)
-SUPER + E              Files (Dolphin)
+SUPER + E              Files (Arke)
 SUPER + B              Firefox
 SUPER + Q              Close window
 SUPER + F              Maximize / restore

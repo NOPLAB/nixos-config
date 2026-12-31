@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./file-manager.nix
     ./fonts.nix
     ./hyprland.nix
     ./input-method.nix

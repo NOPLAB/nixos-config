@@ -4,7 +4,7 @@
       "terminal": ["tern"],
       "audio": ["pwvucontrol"],
       "playback": ["mpv"],
-      "explorer": ["dolphin"]
+      "explorer": ["arke"]
     },
     "idle": {
       "lockBeforeSleep": false,

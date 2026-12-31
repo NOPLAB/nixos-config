@@ -13,6 +13,10 @@
     # Uses its own nixpkgs: it needs newer libraries than the stable release has.
     caelestia-shell.url = "github:caelestia-dots/shell/v2.7.0";
 
+    # Follows our nixpkgs: it only patches a release binary, so no second copy is needed.
+    arke-packages.url = "github:Koimsurai/arke-packages";
+    arke-packages.inputs.nixpkgs.follows = "nixpkgs";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     hermes.url = "github:NousResearch/hermes-agent/v1.1.2";
     nix-ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";

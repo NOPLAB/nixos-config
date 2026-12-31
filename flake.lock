@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "arke-packages": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798022955,
+        "narHash": "sha256-x2L1r7VUc4BtPQL9kbCbuePr6D+OXrPSdzrqDjNZ1WE=",
+        "owner": "Koimsurai",
+        "repo": "arke-packages",
+        "rev": "13e84220309f67593898f07e3fcfa5bcbd7e38e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Koimsurai",
+        "repo": "arke-packages",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -500,6 +520,7 @@
     },
     "root": {
       "inputs": {
+        "arke-packages": "arke-packages",
         "caelestia-shell": "caelestia-shell",
         "hermes": "hermes",
         "home-manager": "home-manager_2",

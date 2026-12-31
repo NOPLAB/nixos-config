@@ -2,7 +2,7 @@
 -- キーの一覧は keys.txt にもある（SUPER + / で表示）。変えたら両方直す。
 
 local terminal = "tern"
-local files    = "dolphin"
+local files    = "arke"
 local browser  = "firefox"
 
 ---- モニター ----------------------------------------------------------------
