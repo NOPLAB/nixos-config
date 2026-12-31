@@ -19,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tern";
-  version = "1.0.4";
+  version = "1.0.8";
 
   src = fetchurl {
     url = "https://github.com/stencil-hq/tern/releases/download/v${finalAttrs.version}/Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-phlvhMOvxt6O3O+R7/j+QrpsJhfK2B4pE+VlkAw9SX4=";
+    hash = "sha256-Vce5h/6IUZBqWdirbR0cimftcWKtSJkk11W2PCggNvM=";
   };
 
   nativeBuildInputs = [
