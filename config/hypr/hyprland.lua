@@ -114,7 +114,7 @@ panel("SUPER + Escape", "session")
 run("SUPER + Tab", "rofi -show window")
 run("SUPER + V", "hypr-menu clipboard")
 run("SUPER + slash", "hypr-menu keys")
-run("SUPER + L", "loginctl lock-session")
+run("SUPER + ALT + L", "loginctl lock-session")
 run("SUPER + SHIFT + S", "hypr-menu shot-region")
 run("Print", "hypr-menu shot-screen")
 
@@ -126,15 +126,20 @@ hl.bind("SUPER + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + R", hl.dsp.layout("togglesplit"))
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
 
-for _, dir in ipairs({ "left", "right", "up", "down" }) do
-    hl.bind("SUPER + " .. dir, hl.dsp.focus({ direction = dir }))
-    hl.bind("SUPER + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
-end
-
+-- 矢印キーでも Vim の HJKL でも同じ操作ができる。
 local step = 60
-local sizes = { left = { -step, 0 }, right = { step, 0 }, up = { 0, -step }, down = { 0, step } }
-for dir, d in pairs(sizes) do
-    hl.bind("SUPER + CTRL + " .. dir, hl.dsp.window.resize({ x = d[1], y = d[2], relative = true }), { repeating = true })
+local dirs = {
+    { keys = { "left",  "H" }, dir = "left",  dx = -step, dy = 0 },
+    { keys = { "down",  "J" }, dir = "down",  dx = 0,     dy = step },
+    { keys = { "up",    "K" }, dir = "up",    dx = 0,     dy = -step },
+    { keys = { "right", "L" }, dir = "right", dx = step,  dy = 0 },
+}
+for _, d in ipairs(dirs) do
+    for _, key in ipairs(d.keys) do
+        hl.bind("SUPER + " .. key, hl.dsp.focus({ direction = d.dir }))
+        hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ direction = d.dir }))
+        hl.bind("SUPER + CTRL + " .. key, hl.dsp.window.resize({ x = d.dx, y = d.dy, relative = true }), { repeating = true })
+    end
 end
 
 for i = 1, 10 do

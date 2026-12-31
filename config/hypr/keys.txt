@@ -4,7 +4,7 @@ SUPER + N              Notifications
 SUPER + U              Quick toggles
 SUPER + ,              Shell settings
 SUPER + Escape         Power menu
-SUPER + L              Lock
+SUPER + ALT + L        Lock
 SUPER + Return         Terminal (Tern)
 SUPER + E              Files (Arke)
 SUPER + B              Firefox
@@ -13,9 +13,9 @@ SUPER + F              Maximize / restore
 SUPER + SHIFT + F      Fullscreen / restore
 SUPER + T              Tile / float
 SUPER + R              Switch split direction
-SUPER + Arrow          Focus window
-SUPER + SHIFT + Arrow  Move window
-SUPER + CTRL + Arrow   Resize window
+SUPER + HJKL / Arrow   Focus window
+SUPER + SHIFT + HJKL   Move window (or arrows)
+SUPER + CTRL + HJKL    Resize window (or arrows)
 SUPER + Left drag      Move window with mouse
 SUPER + Right drag     Resize window with mouse
 SUPER + Tab            Find window
