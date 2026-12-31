@@ -17,7 +17,8 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy.nvim
 require("lazy").setup({
-  lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
+  -- On NixOS the config directory is read-only, so the lockfile lives elsewhere.
+  lockfile = vim.fn.stdpath(require("config.nixos") and "data" or "config") .. "/lazy-lock.json",
   spec = {
     -- import your plugins
     { import = "plugins" },

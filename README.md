@@ -1,7 +1,11 @@
-# nixos-config
+# dotfiles
 
-Neovimとtmuxの設定は `~/dev/setup/config` から取り込んだ `dotfiles/` を
-Home Managerで配置します。以後のNixOS向け変更はこのリポジトリで管理します。
+nopのPC設定をまとめたリポジトリです。NixOS（V3・WSL）のシステム設定と、
+Windowsや他のLinuxでも使う設定ファイル・導入スクリプトを管理します。
+
+- NixOS: このREADMEの手順で反映します。`config/` はHome Managerが配置します。
+- それ以外のPC: [scripts/README.md](scripts/README.md) を参照してください。
+
 fishをログインシェルとして使用します。
 
 NeovimのLua LSPはNixの `lua-language-server` を使用します。
@@ -21,7 +25,8 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 - `modules/nixos/`: ネットワーク、ロケール、ユーザー、開発環境などのNixOS設定
 - `modules/nixos/desktop/`: Plasma・音声・印刷・フォント・日本語入力などデスクトップ用のNixOS設定
 - `home/nop/`: ユーザー情報、CLIツール、Fish・tmux・NeovimのHome Manager設定（GUIアプリは `home/nop/desktop.nix`）
-- `config/`: Home Managerで配置する設定ファイル
+- `config/`: 設定ファイル本体（NixOSではHome Manager、それ以外では `scripts/` で配置）
+- `scripts/`: NixOS以外のPC向けの導入・反映スクリプト
 - `pkgs/`: 独自パッケージ定義（`overlays/` 経由で `pkgs.tern` などとして使用、`nix build .#tern` で単体ビルド）
 - `overlays/`: `pkgs/` の独自パッケージと、llm-agents側の新しいnixpkgs（`pkgs.newerPkgs`）を追加するoverlay
 
@@ -58,7 +63,7 @@ make check
 ```bash
 cd ~/dev/lab/RSJ
 # 既存の .envrc がある場合は上書きせず、次の行を追記してください。
-echo 'use flake "$HOME/nixos-config#tex"' >> .envrc
+echo 'use flake "$HOME/dotfiles#tex"' >> .envrc
 direnv allow
 ```
 
@@ -165,7 +170,7 @@ sudo nixos-rebuild switch --flake /etc/nixos#wsl
 ```
 
 新規導入時はNixOS-WSLの `nixos.wsl` を `wsl --install --from-file` で取り込み、
-このリポジトリを `~/nixos-config` にcloneして `/etc/nixos` からリンクします。
+このリポジトリを `~/dotfiles` にcloneして `/etc/nixos` からリンクします。
 既定ユーザーを `nixos` から `nop` に変える初回だけは `switch` ではなく `boot` を使い、
 `wsl -t NixOS` で再起動してから `switch` します。
 

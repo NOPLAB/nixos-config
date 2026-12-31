@@ -1,8 +1,12 @@
+local nixos = require("config.nixos")
+
 return {
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
+      { "mason-org/mason.nvim", enabled = not nixos, build = ":MasonUpdate", opts = {} },
+      { "mason-org/mason-lspconfig.nvim", enabled = not nixos },
       "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
@@ -38,7 +42,14 @@ return {
         end,
       })
 
-      vim.lsp.enable("lua_ls")
+      if nixos then
+        vim.lsp.enable("lua_ls")
+      else
+        require("mason-lspconfig").setup({
+          ensure_installed = { "lua_ls" },
+          automatic_enable = { exclude = { "stylua" } },
+        })
+      end
     end,
   },
 }
