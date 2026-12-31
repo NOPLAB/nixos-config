@@ -14,7 +14,7 @@ let
 
   wallpaper = pkgs.runCommand "hyprland-wallpaper.png" {
     nativeBuildInputs = [ pkgs.resvg ];
-  } "resvg ${../../dotfiles/hypr/wallpaper.svg} $out";
+  } "resvg ${../../config/hypr/wallpaper.svg} $out";
 
   launchApp = pkgs.writeShellScriptBin "launch-app" ''
     dir=$1
@@ -54,7 +54,7 @@ let
       # config.json also stops Caelestia from recolouring GTK, Qt, Discord and
       # other apps, which would show up in the Plasma session too.
       for file in shell.json config.json; do
-        [ -e "$config/$file" ] || install -m 644 "${../../dotfiles/caelestia}/$file" "$config/$file"
+        [ -e "$config/$file" ] || install -m 644 "${../../config/caelestia}/$file" "$config/$file"
       done
       [ -e "$wallpapers/moon.png" ] || install -m 644 ${wallpaper} "$wallpapers/moon.png"
 
@@ -74,7 +74,7 @@ let
       libnotify
     ];
     # hyprctl must match the running compositor, so it comes from the system PATH.
-    text = builtins.readFile ../../dotfiles/hypr/hypr-menu.sh;
+    text = builtins.readFile ../../config/hypr/hypr-menu.sh;
   };
 
   service = description: exec: {
@@ -128,13 +128,13 @@ in
     fonts.fontconfig.enable = true;
 
     xdg.configFile = {
-      "hypr/hyprland.lua".source = ../../dotfiles/hypr/hyprland.lua;
-      "hypr/keys.txt".source = ../../dotfiles/hypr/keys.txt;
-      "hypr/hypridle.conf".source = ../../dotfiles/hypr/hypridle.conf;
-      "hypr/hyprlock.conf".source = ../../dotfiles/hypr/hyprlock.conf;
+      "hypr/hyprland.lua".source = ../../config/hypr/hyprland.lua;
+      "hypr/keys.txt".source = ../../config/hypr/keys.txt;
+      "hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
+      "hypr/hyprlock.conf".source = ../../config/hypr/hyprlock.conf;
       "hypr/wallpaper.png".source = wallpaper;
-      "caelestia/schemes/nop/default/dark.txt".source = ../../dotfiles/caelestia/scheme-dark.txt;
-      "rofi/config.rasi".source = ../../dotfiles/rofi/config.rasi;
+      "caelestia/schemes/nop/default/dark.txt".source = ../../config/caelestia/scheme-dark.txt;
+      "rofi/config.rasi".source = ../../config/rofi/config.rasi;
     };
 
     # Started by hyprland.lua only, so none of this runs in the Plasma session.

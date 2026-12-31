@@ -1,5 +1,5 @@
 # Plasma に加えて、ログイン画面で選べる Hyprland セッションを用意する。
-# 見た目とキー操作は home/nop/hyprland.nix と dotfiles/ にある。
+# 見た目とキー操作は home/nop/hyprland.nix と config/ にある。
 { config, lib, ... }:
 
 {

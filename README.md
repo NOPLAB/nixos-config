@@ -5,11 +5,11 @@ Home Managerで配置します。以後のNixOS向け変更はこのリポジト
 fishをログインシェルとして使用します。
 
 NeovimのLua LSPはNixの `lua-language-server` を使用します。
-追加のLSPもNixで導入し、`dotfiles/nvim/lua/plugins/lsp.lua` で有効化してください。
+追加のLSPもNixで導入し、`config/nvim/lua/plugins/lsp.lua` で有効化してください。
 
 lazy.nvimのプラグインは初回起動時に取得します。更新可能なlockfileは
 `~/.local/share/nvim/lazy-lock.json` に初回のみ配置します。
-更新を保存する場合は、このファイルを `dotfiles/nvim/lazy-lock.json` に取り込みます。
+更新を保存する場合は、このファイルを `config/nvim/lazy-lock.json` に取り込みます。
 
 既存の設定ファイルはHome Managerへの移行時に `.before-home-manager` 付きで
 バックアップします。同名のバックアップが既にある場合は、先に移動してください。
@@ -21,7 +21,7 @@ lazy.nvimのプラグインは初回起動時に取得します。更新可能�
 - `modules/nixos/`: ネットワーク、ロケール、ユーザー、開発環境などのNixOS設定
 - `modules/nixos/desktop/`: Plasma・音声・印刷・フォント・日本語入力などデスクトップ用のNixOS設定
 - `home/nop/`: ユーザー情報、CLIツール、Fish・tmux・NeovimのHome Manager設定（GUIアプリは `home/nop/desktop.nix`）
-- `dotfiles/`: Home Managerで配置する設定ファイル
+- `config/`: Home Managerで配置する設定ファイル
 - `pkgs/`: 独自パッケージ定義（`overlays/` 経由で `pkgs.tern` などとして使用、`nix build .#tern` で単体ビルド）
 - `overlays/`: `pkgs/` の独自パッケージと、llm-agents側の新しいnixpkgs（`pkgs.newerPkgs`）を追加するoverlay
 

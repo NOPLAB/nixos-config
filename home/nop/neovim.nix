@@ -2,7 +2,7 @@
 
 {
   xdg.configFile."nvim" = {
-    source = ../../dotfiles/nvim;
+    source = ../../config/nvim;
     recursive = true;
   };
 
@@ -11,7 +11,7 @@
     lockfile="${config.xdg.dataHome}/nvim/lazy-lock.json"
     if [ ! -e "$lockfile" ]; then
       run mkdir -p "${config.xdg.dataHome}/nvim"
-      run install -m 644 ${../../dotfiles/nvim/lazy-lock.json} "$lockfile"
+      run install -m 644 ${../../config/nvim/lazy-lock.json} "$lockfile"
     fi
   '';
 }

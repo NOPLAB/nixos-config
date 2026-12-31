@@ -15,6 +15,6 @@
   };
   programs.tmux = {
     enable = true;
-    extraConfig = builtins.readFile ../../dotfiles/tmux.conf;
+    extraConfig = builtins.readFile ../../config/tmux/tmux.conf;
   };
 }
