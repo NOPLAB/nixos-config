@@ -11,6 +11,9 @@
       "timeouts": []
     }
   },
+  "border": {
+    "thickness": 4
+  },
   "background": {
     "desktopClock": {
       "enabled": true,

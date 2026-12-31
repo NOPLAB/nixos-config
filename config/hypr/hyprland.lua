@@ -30,8 +30,8 @@ end)
 ---- 見た目 ------------------------------------------------------------------
 hl.config({
     general = {
-        gaps_in     = 4,
-        gaps_out    = 10,
+        gaps_in     = 2,
+        gaps_out    = 3,
         border_size = 2,
         col = {
             active_border   = { colors = { "rgba(7dcfffee)", "rgba(c9f2ffee)" }, angle = 45 },
@@ -44,13 +44,7 @@ hl.config({
         rounding         = 16,
         active_opacity   = 1.0,
         inactive_opacity = 0.96,
-        shadow = {
-            enabled      = true,
-            range        = 10,
-            render_power = 4,
-            color          = "rgba(7dcfff1a)",
-            color_inactive = "rgba(00000099)",
-        },
+        shadow = { enabled = false },
         blur = {
             enabled  = true,
             size     = 7,
