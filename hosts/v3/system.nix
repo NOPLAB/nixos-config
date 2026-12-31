@@ -31,6 +31,14 @@
     }
   ];
 
+  # A crashing Electron app writes over 30 GB uncompressed and fills the disk.
+  systemd.coredump.settings.Coredump = {
+    ProcessSizeMax = "2G";
+    ExternalSizeMax = "2G";
+    MaxUse = "4G";
+    KeepFree = "10G";
+  };
+
   services.fwupd.enable = true;
 
   services.openssh = {
