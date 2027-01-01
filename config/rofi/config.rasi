@@ -10,7 +10,7 @@ configuration {
 }
 
 * {
-  font: "Noto Sans CJK JP 12";
+  font: "Jost* 13";
   bg: rgba(10, 13, 18, 82%);
   field: rgba(27, 33, 42, 80%);
   picked: rgba(169, 198, 216, 20%);

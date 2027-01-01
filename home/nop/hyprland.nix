@@ -36,6 +36,16 @@ let
     postPatch = (old.postPatch or "") + ''
       substituteInPlace modules/launcher/services/Apps.qml \
         --replace-fail 'entry.execute();' 'Quickshell.execDetached(["${launchApp}/bin/launch-app", entry.workingDirectory, ...entry.command]);'
+
+      # The clocks are hard-coded to bold; use the thin cuts of Jost instead.
+      substituteInPlace modules/background/DesktopClock.qml \
+        --replace-fail '* 3 * root.clockScale).weight(Font.Bold)' '* 3 * root.clockScale).weight(Font.ExtraLight)' \
+        --replace-fail '* 3 * root.clockScale).build()' '* 3 * root.clockScale).weight(Font.ExtraLight).build()' \
+        --replace-fail 'letterSpacing(4).weight(Font.Bold)' 'letterSpacing(4).weight(Font.Normal)' \
+        --replace-fail 'letterSpacing(2).weight(Font.Medium)' 'letterSpacing(2).weight(Font.Light)' \
+        --replace-fail 'Layout.preferredWidth: 4 * root.clockScale' 'Layout.preferredWidth: 1'
+      substituteInPlace modules/dashboard/dash/DateTime.qml \
+        --replace-fail 'weight(Font.DemiBold)' 'weight(Font.Light)'
     '';
   });
   cli = caelestia.inputs.caelestia-cli.packages.${system}.default;
@@ -123,7 +133,7 @@ in
       pkgs.nerd-fonts.jetbrains-mono
       pkgs.nerd-fonts.caskaydia-cove
       pkgs.material-symbols
-      pkgs.rubik
+      pkgs.jost
     ];
     fonts.fontconfig.enable = true;
 

@@ -17,7 +17,8 @@
   "background": {
     "desktopClock": {
       "enabled": true,
-      "position": "bottom-right"
+      "position": "bottom-right",
+      "scale": 1.3
     }
   },
   "lock": {
@@ -31,6 +32,36 @@
   "session": {
     "commands": {
       "logout": ["hypr-menu", "logout"]
+    }
+  },
+  "appearance": {
+    "font": {
+      "clock": "Jost*",
+      "workspaces": "Jost*",
+      "headline": {
+        "family": "Jost*",
+        "large": { "weight": 300 },
+        "medium": { "weight": 300 },
+        "small": { "weight": 300 }
+      },
+      "title": {
+        "family": "Jost*",
+        "large": { "weight": 300 },
+        "medium": { "weight": 400 },
+        "small": { "weight": 400 }
+      },
+      "body": {
+        "family": "Jost*",
+        "large": { "weight": 300 },
+        "medium": { "weight": 400 },
+        "small": { "weight": 400 }
+      },
+      "label": {
+        "family": "Jost*",
+        "large": { "weight": 400 },
+        "medium": { "weight": 400 },
+        "small": { "weight": 400 }
+      }
     }
   }
 }
