@@ -20,7 +20,7 @@ clipboard)
   printf '%s' "$choice" | cliphist decode | wl-copy
   ;;
 shot-region)
-  area=$(slurp -d -b 07090d88 -c 7dcfffff -w 2) || exit 0
+  area=$(slurp -d -b 0a0d1288 -c a9c6d8ff -w 2) || exit 0
   file=$(shot_file)
   grim -g "$area" "$file"
   finish_shot "$file"
