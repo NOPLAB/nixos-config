@@ -12,9 +12,9 @@ let
   caelestia = inputs.caelestia-shell;
   inherit (pkgs.stdenv.hostPlatform) system;
 
-  wallpaper = pkgs.runCommand "hyprland-wallpaper.png" {
-    nativeBuildInputs = [ pkgs.resvg ];
-  } "resvg ${../../config/hypr/wallpaper.svg} $out";
+  # Photo by Leonie Zettl (Unsplash License), cropped to 2560x1600:
+  # https://unsplash.com/photos/a-view-of-a-mountain-range-at-dusk-swGD6c8XYHM
+  wallpaper = ../../config/hypr/wallpaper.jpg;
 
   launchApp = pkgs.writeShellScriptBin "launch-app" ''
     dir=$1
@@ -66,10 +66,10 @@ let
       for file in shell.json config.json; do
         [ -e "$config/$file" ] || install -m 644 "${../../config/caelestia}/$file" "$config/$file"
       done
-      [ -e "$wallpapers/moon.png" ] || install -m 644 ${wallpaper} "$wallpapers/moon.png"
+      [ -e "$wallpapers/misty-mountains.jpg" ] || install -m 644 ${wallpaper} "$wallpapers/misty-mountains.jpg"
 
       [ -e "$state/scheme.json" ] || ${cli}/bin/caelestia scheme set -n nop || true
-      [ -e "$state/wallpaper/path.txt" ] || ${cli}/bin/caelestia wallpaper set "$wallpapers/moon.png" || true
+      [ -e "$state/wallpaper/path.txt" ] || ${cli}/bin/caelestia wallpaper set "$wallpapers/misty-mountains.jpg" || true
     '';
   };
 
@@ -142,7 +142,7 @@ in
       "hypr/keys.txt".source = ../../config/hypr/keys.txt;
       "hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
       "hypr/hyprlock.conf".source = ../../config/hypr/hyprlock.conf;
-      "hypr/wallpaper.png".source = wallpaper;
+      "hypr/wallpaper.jpg".source = wallpaper;
       "caelestia/schemes/nop/default/dark.txt".source = ../../config/caelestia/scheme-dark.txt;
       "rofi/config.rasi".source = ../../config/rofi/config.rasi;
     };
